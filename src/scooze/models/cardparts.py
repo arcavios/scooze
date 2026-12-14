@@ -11,40 +11,41 @@ class ImageUrisModel(ScoozeBaseModel):
     URIs of images associated with this model on [Scryfall](https://scryfall.com/docs/api/images).
 
     Attributes:
-        png: Full card, high quality image with transparent background and
-            rounded corners.
-        border_crop: Full card image with corners and majority of border
-            cropped out.
-        art_crop: Rectangular crop to just art box; may not be perfect for
-            cards with strange layouts.
-        large: Large JPG image (672x936)
-        normal: Medium JPG image (488x860)
-        small: Small JPG image (146x204)
+        thumb (str | None): Thumbnail image (WEBP, 146x204)
+        grid (str | None): Medium image (WEBP, 488x680)
+        display (str | None): Large image (WEBP, 672x936)
+        png (str | None): Full card, high quality image with transparent
+            background and rounded corners. (PNG, 744x1040)
+        crop (str | None): Full card image with corners and majority of
+            border cropped out. (WEBP, 480x680)
+        art (str | None): Rectangular crop to just art box; may not be
+            perfect for cards with strange layouts. (WEBP, 626x457)
     """
+    thumb: str | None = Field(
+        default=None,
+        description="Thumbnail image (WEBP, 146x204)"
+    )
 
+    grid: str | None = Field(
+        default=None,
+        description="Medium image (WEBP, 488x680)"
+    )
+
+    display: str | None = Field(
+        default=None,
+        description="Large image (WEBP, 672x936)"
+    )
     png: str | None = Field(
         default=None,
-        description="Full card, high quality image with transparent background and rounded corners.",
+        description="Full card, high quality image with transparent background and rounded corners. (PNG, 744x1040)"
     )
-    border_crop: str | None = Field(
+    crop: str | None = Field(
         default=None,
-        description="Full card image with corners and majority of border cropped out.",
+        description="Full card image with corners and majority of border cropped out. (WEBP, 480x680)"
     )
-    art_crop: str | None = Field(
+    art: str | None = Field(
         default=None,
-        description="Rectangular crop to just art box; may not be perfect for cards with strange layouts.",
-    )
-    large: str | None = Field(
-        default=None,
-        description="Large JPG image (672x936)",
-    )
-    normal: str | None = Field(
-        default=None,
-        description="Medium JPG image (488x860)",
-    )
-    small: str | None = Field(
-        default=None,
-        description="Small JPG image (146x204)",
+        description="Rectangular crop to just art box; may not be perfect for cards with strange layouts. (WEBP, 626x457)"
     )
 
 
