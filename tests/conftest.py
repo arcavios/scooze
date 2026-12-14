@@ -309,6 +309,7 @@ def legalities_ancestral_recall() -> dict[Format, Legality]:
         Format.ALCHEMY: Legality.NOT_LEGAL,
         Format.BRAWL: Legality.NOT_LEGAL,
         Format.COMMANDER: Legality.BANNED,
+        Format.COMPETITIVEBRAWL: Legality.NOT_LEGAL,
         Format.DUEL: Legality.BANNED,
         Format.FUTURE: Legality.NOT_LEGAL,
         Format.GLADIATOR: Legality.NOT_LEGAL,
@@ -324,7 +325,9 @@ def legalities_ancestral_recall() -> dict[Format, Legality]:
         Format.PREDH: Legality.BANNED,
         Format.PREMODERN: Legality.NOT_LEGAL,
         Format.STANDARD: Legality.NOT_LEGAL,
-        Format.TINYLEADERSREBORN: Legality.NOT_LEGAL,  # TODO (#357): fix in test data
+        Format.STANDARDBRAWL: Legality.NOT_LEGAL,
+        Format.TIMELESS: Legality.NOT_LEGAL,
+        Format.TINYLEADERSREBORN: Legality.BANNED,
         Format.VINTAGE: Legality.RESTRICTED,
     }
 
@@ -335,6 +338,7 @@ def legalities_token() -> dict[Format, Legality]:
         Format.ALCHEMY: Legality.NOT_LEGAL,
         Format.BRAWL: Legality.NOT_LEGAL,
         Format.COMMANDER: Legality.NOT_LEGAL,
+        Format.COMPETITIVEBRAWL: Legality.NOT_LEGAL,
         Format.DUEL: Legality.NOT_LEGAL,
         Format.FUTURE: Legality.NOT_LEGAL,
         Format.GLADIATOR: Legality.NOT_LEGAL,
@@ -350,6 +354,8 @@ def legalities_token() -> dict[Format, Legality]:
         Format.PREDH: Legality.NOT_LEGAL,
         Format.PREMODERN: Legality.NOT_LEGAL,
         Format.STANDARD: Legality.NOT_LEGAL,
+        Format.STANDARDBRAWL: Legality.NOT_LEGAL,
+        Format.TIMELESS: Legality.NOT_LEGAL,
         Format.TINYLEADERSREBORN: Legality.NOT_LEGAL,
         Format.VINTAGE: Legality.NOT_LEGAL,
     }
@@ -361,6 +367,7 @@ def legalities_zndrsplt_eye_of_wisdom() -> dict[Format, Legality]:
         Format.ALCHEMY: Legality.NOT_LEGAL,
         Format.BRAWL: Legality.NOT_LEGAL,
         Format.COMMANDER: Legality.LEGAL,
+        Format.COMPETITIVEBRAWL: Legality.NOT_LEGAL,
         Format.DUEL: Legality.LEGAL,
         Format.FUTURE: Legality.NOT_LEGAL,
         Format.GLADIATOR: Legality.NOT_LEGAL,
@@ -376,6 +383,8 @@ def legalities_zndrsplt_eye_of_wisdom() -> dict[Format, Legality]:
         Format.PREDH: Legality.NOT_LEGAL,
         Format.PREMODERN: Legality.NOT_LEGAL,
         Format.STANDARD: Legality.NOT_LEGAL,
+        Format.STANDARDBRAWL: Legality.NOT_LEGAL,
+        Format.TIMELESS: Legality.NOT_LEGAL,
         Format.TINYLEADERSREBORN: Legality.NOT_LEGAL,
         Format.VINTAGE: Legality.LEGAL,
     }
@@ -403,9 +412,8 @@ def oracle_arlinn_daybound() -> str:
     return (
         "Daybound (If a player casts no spells during their own turn, it becomes "
         "night next turn.)\n"
-        "+1: Until your next turn, you may cast creature spells as though they had "
-        "flash, and each creature you control enters the battlefield with an "
-        "additional +1/+1 counter on it.\n"
+        "+1: Until your next turn, you may cast creature spells as though they had flash, "
+        "and each creature you control enters with an additional +1/+1 counter on it.\n"
         "−3: Create two 2/2 green Wolf creature tokens."
     )
 
@@ -416,7 +424,7 @@ def oracle_arlinn_nightbound() -> str:
         "Nightbound (If a player casts at least two spells during their own turn, it "
         "becomes day next turn.)\n"
         "+2: Add {R}{G}.\n"
-        "0: Until end of turn, Arlinn, the Moon's Fury becomes a 5/5 Werewolf "
+        "0: Until end of turn, Arlinn becomes a 5/5 Werewolf "
         "creature with trample, indestructible, and haste."
     )
 
@@ -424,9 +432,8 @@ def oracle_arlinn_nightbound() -> str:
 @pytest.fixture()
 def oracle_zndrsplt_eye_of_wisdom() -> str:
     return (
-        "Partner with Okaun, Eye of Chaos (When this creature enters the "
-        "battlefield, target player may put Okaun into their hand from their "
-        "library, then shuffle.)\n"
+        "Partner with Okaun, Eye of Chaos (When this creature enters, target player may put Okaun "
+        "into their hand from their library, then shuffle.)\n"
         "At the beginning of combat on your turn, flip a coin until you lose a "
         "flip.\n"
         "Whenever a player wins a coin flip, draw a card."
