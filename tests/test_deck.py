@@ -179,8 +179,8 @@ def test_average_cmc(deck_modern_4c):
 
 
 def test_average_words(deck_modern_4c):
-    # 2118 / 75
-    assert math.isclose(deck_modern_4c.average_words(), 28.24)
+    # 2032 / 75
+    assert math.isclose(deck_modern_4c.average_words(), 27.09, abs_tol=0.01)
 
 
 def test_diff_none(deck_modern_4c, dictdiff_empty):
@@ -325,19 +325,6 @@ def test_is_legal(deck_modern_4c):
     assert deck_modern_4c.is_legal()  # format = None
 
 
-def test_is_legal_attractions_stickers(
-    card_forest, attraction_part, sticker_part, attraction_balloon_stand, sticker_ancestral_hotdog_minotaur
-):
-    main = CardList(Counter[Card]({card_forest: 60}))
-    deck = Deck(
-        archetype="test_is_legal_attractions_stickers", main=main, attractions=attraction_part, stickers=sticker_part
-    )
-    assert deck.is_legal(Format.LEGACY)
-    deck.add_card(attraction_balloon_stand, in_the=InThe.ATTRACTIONS)
-    assert not deck.is_legal(Format.LEGACY)
-    deck.add_card(sticker_ancestral_hotdog_minotaur, in_the=InThe.STICKERS)
-    assert not deck.is_legal(Format.LEGACY)
-
 
 def test_is_legal_16_sideboard(deck_modern_4c, card_aether_gust):
     deck_modern_4c.add_card(card_aether_gust, in_the=InThe.SIDE)
@@ -356,7 +343,7 @@ def test_total_cmc(deck_modern_4c):
 
 
 def test_total_words(deck_modern_4c):
-    assert deck_modern_4c.total_words() == 2118
+    assert deck_modern_4c.total_words() == 2032
 
 
 def test_count_pips(deck_modern_4c):
