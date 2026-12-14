@@ -325,7 +325,6 @@ def test_is_legal(deck_modern_4c):
     assert deck_modern_4c.is_legal()  # format = None
 
 
-
 def test_is_legal_16_sideboard(deck_modern_4c, card_aether_gust):
     deck_modern_4c.add_card(card_aether_gust, in_the=InThe.SIDE)
     assert not deck_modern_4c.is_legal(Format.MODERN)

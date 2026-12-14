@@ -367,12 +367,7 @@ def attractions_size(fmt: Format) -> tuple[int, int]:
     """
 
     match fmt.value:
-        case (
-            Format.COMMANDER
-            | Format.DUEL
-            | Format.OATHBREAKER
-            | Format.PAUPERCOMMANDER
-        ):
+        case Format.COMMANDER | Format.DUEL | Format.OATHBREAKER | Format.PAUPERCOMMANDER:
             return 10, maxsize
 
         case (
@@ -415,12 +410,7 @@ def stickers_size(fmt: Format) -> tuple[int, int]:
     """
 
     match fmt.value:
-        case (
-            Format.COMMANDER
-             | Format.DUEL
-             | Format.OATHBREAKER
-             | Format.PAUPERCOMMANDER
-        ):
+        case Format.COMMANDER | Format.DUEL | Format.OATHBREAKER | Format.PAUPERCOMMANDER:
             return 10, maxsize
 
         case (
