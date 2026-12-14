@@ -15,12 +15,13 @@ class ImageUris(HashableObject):
         thumb (str | None): Thumbnail image (WEBP, 146x204)
         grid (str | None): Medium image (WEBP, 488x680)
         display (str | None): Large image (WEBP, 672x936)
-        png (str | None): Full card, high quality image with transparent
-            background and rounded corners. (PNG, 744x1040)
-        crop (str | None): Full card image with corners and majority of
-            border cropped out. (WEBP, 480x680)
         art (str | None): Rectangular crop to just art box; may not be
             perfect for cards with strange layouts. (WEBP, 626x457)
+        crop (str | None): Full card image with corners and majority of
+            border cropped out. (WEBP, 480x680)
+        jpeg (str | None): Medium image in JPEG format (JPG, 488x680)
+        png (str | None): Full card, high quality image with transparent
+            background and rounded corners. (PNG, 744x1040)
     """
 
     def __init__(
@@ -28,17 +29,19 @@ class ImageUris(HashableObject):
         thumb: str | None = None,
         grid: str | None = None,
         display: str | None = None,
-        png: str | None = None,
-        crop: str | None = None,
         art: str | None = None,
+        crop: str | None = None,
+        jpeg: str | None = None,
+        png: str | None = None,
         **kwargs,
     ):
         self.thumb = thumb
         self.grid = grid
         self.display = display
-        self.png = png
-        self.crop = crop
         self.art = art
+        self.crop = crop
+        self.jpeg = jpeg
+        self.png = png
 
         if kwargs:
             logger.debug("kwargs found", extra=kwargs)

@@ -14,12 +14,13 @@ class ImageUrisModel(ScoozeBaseModel):
         thumb (str | None): Thumbnail image (WEBP, 146x204)
         grid (str | None): Medium image (WEBP, 488x680)
         display (str | None): Large image (WEBP, 672x936)
-        png (str | None): Full card, high quality image with transparent
-            background and rounded corners. (PNG, 744x1040)
-        crop (str | None): Full card image with corners and majority of
-            border cropped out. (WEBP, 480x680)
         art (str | None): Rectangular crop to just art box; may not be
             perfect for cards with strange layouts. (WEBP, 626x457)
+        crop (str | None): Full card image with corners and majority of
+            border cropped out. (WEBP, 480x680)
+        jpeg (str | None): Medium image in JPEG format (JPG, 488x680)
+        png (str | None): Full card, high quality image with transparent
+            background and rounded corners. (PNG, 744x1040)
     """
     thumb: str | None = Field(
         default=None,
@@ -35,17 +36,21 @@ class ImageUrisModel(ScoozeBaseModel):
         default=None,
         description="Large image (WEBP, 672x936)"
     )
-    png: str | None = Field(
+    art: str | None = Field(
         default=None,
-        description="Full card, high quality image with transparent background and rounded corners. (PNG, 744x1040)"
+        description="Rectangular crop to just art box; may not be perfect for cards with strange layouts. (WEBP, 626x457)",
     )
     crop: str | None = Field(
         default=None,
         description="Full card image with corners and majority of border cropped out. (WEBP, 480x680)"
     )
-    art: str | None = Field(
+    jpeg: str | None = Field(
         default=None,
-        description="Rectangular crop to just art box; may not be perfect for cards with strange layouts. (WEBP, 626x457)"
+        description="Medium image in JPEG format (JPG, 488x680)"
+    )
+    png: str | None = Field(
+        default=None,
+        description="Full card, high quality image with transparent background and rounded corners. (PNG, 744x1040)",
     )
 
 
