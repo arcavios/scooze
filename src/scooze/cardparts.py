@@ -12,34 +12,36 @@ class ImageUris(HashableObject):
     URIs of images associated with this object on [Scryfall](https://scryfall.com/docs/api/images).
 
     Attributes:
+        thumb (str | None): Thumbnail image (WEBP, 146x204)
+        grid (str | None): Medium image (WEBP, 488x680)
+        display (str | None): Large image (WEBP, 672x936)
+        art (str | None): Rectangular crop to just art box; may not be
+            perfect for cards with strange layouts. (WEBP, 626x457)
+        crop (str | None): Full card image with corners and majority of
+            border cropped out. (WEBP, 480x680)
+        jpeg (str | None): Medium image in JPEG format (JPG, 488x680)
         png (str | None): Full card, high quality image with transparent
-            background and rounded corners.
-        border_crop (str | None): Full card image with corners and majority of
-            border cropped out.
-        art_crop (str | None): Rectangular crop to just art box; may not be
-            perfect for cards with strange layouts.
-        large (str | None): Large JPG image (672x936)
-        normal (str | None): Medium JPG image (488x860)
-        small (str | None): Small JPG image (146x204)
+            background and rounded corners. (PNG, 744x1040)
     """
 
     def __init__(
         self,
+        thumb: str | None = None,
+        grid: str | None = None,
+        display: str | None = None,
+        art: str | None = None,
+        crop: str | None = None,
+        jpeg: str | None = None,
         png: str | None = None,
-        border_crop: str | None = None,
-        art_crop: str | None = None,
-        large: str | None = None,
-        normal: str | None = None,
-        small: str | None = None,
-        # kwargs
         **kwargs,
     ):
+        self.thumb = thumb
+        self.grid = grid
+        self.display = display
+        self.art = art
+        self.crop = crop
+        self.jpeg = jpeg
         self.png = png
-        self.border_crop = border_crop
-        self.art_crop = art_crop
-        self.large = large
-        self.normal = normal
-        self.small = small
 
         if kwargs:
             logger.debug("kwargs found", extra=kwargs)
@@ -105,7 +107,6 @@ class CardFace(HashableObject):
         toughness: str | None = None,
         type_line: str | None = None,
         watermark: str | None = None,
-        # kwargs
         **kwargs,
     ):
         if kwargs:
@@ -156,7 +157,6 @@ class Preview(HashableObject):
         previewed_at: date | None = None,
         source: str | None = None,
         source_uri: str | None = None,
-        # kwargs
         **kwargs,
     ):
         self.previewed_at = CardPartsNormalizer.to_date(previewed_at)
@@ -188,7 +188,6 @@ class Prices(HashableObject):
         eur: FloatableT | None = None,
         eur_foil: FloatableT | None = None,
         tix: FloatableT | None = None,
-        # kwargs
         **kwargs,
     ):
         self.usd = CardPartsNormalizer.to_float(usd)
@@ -245,7 +244,6 @@ class RelatedCard(HashableObject):
         component: Component | None = None,
         type_line: str | None = None,
         uri: str | None = None,
-        # kwargs
         **kwargs,
     ):
         self.name = name

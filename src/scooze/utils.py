@@ -367,15 +367,7 @@ def attractions_size(fmt: Format) -> tuple[int, int]:
     """
 
     match fmt.value:
-        case (
-            Format.COMMANDER
-            | Format.DUEL
-            | Format.LEGACY
-            | Format.OATHBREAKER
-            | Format.PAUPER
-            | Format.PAUPERCOMMANDER
-            | Format.VINTAGE
-        ):
+        case Format.COMMANDER | Format.DUEL | Format.OATHBREAKER | Format.PAUPERCOMMANDER:
             return 10, maxsize
 
         case (
@@ -385,8 +377,10 @@ def attractions_size(fmt: Format) -> tuple[int, int]:
             | Format.FUTURE
             | Format.GLADIATOR
             | Format.HISTORIC
+            | Format.LEGACY
             | Format.MODERN
             | Format.OLDSCHOOL
+            | Format.PAUPER
             | Format.PENNY
             | Format.PIONEER
             | Format.PREDH
@@ -394,6 +388,7 @@ def attractions_size(fmt: Format) -> tuple[int, int]:
             | Format.STANDARD
             | Format.STANDARDBRAWL
             | Format.TIMELESS
+            | Format.VINTAGE
         ):
             return 0, 0
 
@@ -415,15 +410,7 @@ def stickers_size(fmt: Format) -> tuple[int, int]:
     """
 
     match fmt.value:
-        case (
-            Format.COMMANDER
-            | Format.DUEL
-            | Format.LEGACY
-            | Format.OATHBREAKER
-            | Format.PAUPER
-            | Format.PAUPERCOMMANDER
-            | Format.VINTAGE
-        ):
+        case Format.COMMANDER | Format.DUEL | Format.OATHBREAKER | Format.PAUPERCOMMANDER:
             return 10, maxsize
 
         case (
@@ -433,8 +420,10 @@ def stickers_size(fmt: Format) -> tuple[int, int]:
             | Format.FUTURE
             | Format.GLADIATOR
             | Format.HISTORIC
+            | Format.LEGACY
             | Format.MODERN
             | Format.OLDSCHOOL
+            | Format.PAUPER
             | Format.PENNY
             | Format.PIONEER
             | Format.PREDH
@@ -442,6 +431,7 @@ def stickers_size(fmt: Format) -> tuple[int, int]:
             | Format.STANDARD
             | Format.STANDARDBRAWL
             | Format.TIMELESS
+            | Format.VINTAGE
         ):
             return 0, 0
 

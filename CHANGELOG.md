@@ -11,6 +11,8 @@
 
 - Update format legality list ([#354](https://github.com/arcavios/scooze/pull/354))
 - move to JSONL files for bulk data ([#355](https://github.com/arcavios/scooze/pull/355))
+- update sticker/attraction deck sizes for format bans ([#360](https://github.com/arcavios/scooze/pull/360))
+- move to new Scryfall image URIs for webp ([#360](https://github.com/arcavios/scooze/pull/360))
 
 
 ### [2.0.4] - 2026-04-20

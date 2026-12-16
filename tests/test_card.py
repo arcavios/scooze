@@ -122,12 +122,13 @@ def test_card_from_json_instant(json_ancestral_recall, legalities_ancestral_reca
     assert card.image_status is ImageStatus.HIGHRES_SCAN
 
     # ImageUris
-    assert card.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert card.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert card.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert card.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert card.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert card.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert card.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert card.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert card.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert card.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert card.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert card.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert card.keywords == frozenset()
     assert card.lang is Language.ENGLISH
@@ -150,7 +151,7 @@ def test_card_from_json_instant(json_ancestral_recall, legalities_ancestral_reca
     # Prices
     assert card.prices.eur is None
     assert card.prices.eur_foil is None
-    assert card.prices.tix == 1.9
+    assert card.prices.tix == 7.89
     assert card.prices.usd is None
     assert card.prices.usd_etched is None
     assert card.prices.usd_foil is None
@@ -166,15 +167,15 @@ def test_card_from_json_instant(json_ancestral_recall, legalities_ancestral_reca
     # PurchaseUris
     assert card.purchase_uris.cardhoarder.startswith("https://www.cardhoarder.com/")
     assert card.purchase_uris.cardmarket.startswith("https://www.cardmarket.com/")
-    assert card.purchase_uris.tcgplayer.startswith("https://www.tcgplayer.com/")
+    assert card.purchase_uris.tcgplayer.startswith("https://partner.tcgplayer.com/")
 
     assert card.rarity is Rarity.BONUS
 
     # RelatedUris
     assert card.related_uris.edhrec.startswith("https://edhrec.com/")
     assert card.related_uris.gatherer.startswith("https://gatherer.wizards.com/")
-    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://infinite.tcgplayer.com/")
-    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://infinite.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://partner.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://partner.tcgplayer.com/")
 
     assert card.released_at == date(year=2014, month=6, day=16)
     assert card.reprint is True
@@ -284,12 +285,13 @@ def test_card_from_json_transform_planeswalker(
     assert front.illustration_id == "810f9359-c82f-4962-9f42-0d0a79ee4cae"
 
     # Image Uris
-    assert front.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert front.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert front.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert front.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert front.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert front.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert front.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert front.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert front.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert front.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert front.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert front.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert front.layout is None
     assert front.loyalty == "4"
@@ -315,12 +317,13 @@ def test_card_from_json_transform_planeswalker(
     assert back.illustration_id == "9d3b73cb-6d91-48f1-ab96-89971207556d"
 
     # ImageUris
-    assert back.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert back.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert back.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert back.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert back.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert back.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert back.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert back.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert back.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert back.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert back.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert back.image_uris.small.startswith("https://cards.scryfall.io/small/")
     assert back.layout is None
     assert back.loyalty == "4"
     assert back.mana_cost == ""
@@ -387,12 +390,13 @@ def test_card_from_json_reversible(
     assert front.illustration_id == "6d336a32-95a6-4a15-964c-358f11500f0a"
 
     # ImageUris
-    assert front.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert front.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert front.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert front.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert front.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert front.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert front.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert front.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert front.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert front.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert front.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert front.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert front.layout is Layout.NORMAL
     assert front.loyalty is None
@@ -418,12 +422,13 @@ def test_card_from_json_reversible(
     assert back.illustration_id == "c5e6cb8f-c7bd-4ba7-988f-1332bd6d595b"
 
     # ImageUris
-    assert back.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert back.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert back.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert back.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert back.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert back.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert back.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert back.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert back.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert back.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert back.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert back.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert back.layout is Layout.NORMAL
     assert back.loyalty is None
@@ -439,7 +444,7 @@ def test_card_from_json_reversible(
     assert back.type_line == "Legendary Creature — Homunculus"
     assert back.watermark is None
 
-    assert card.cardmarket_id is None
+    assert card.cardmarket_id == 657817
     assert card.cmc == 5.0
     assert card.collector_number == "379"
     assert card.color_identity == {Color.BLUE}
@@ -447,7 +452,7 @@ def test_card_from_json_reversible(
     assert card.colors is None
     assert card.content_warning is False
     assert card.digital is False
-    assert card.edhrec_rank == 8719
+    assert card.edhrec_rank == 11010
     assert card.finishes == {Finish.FOIL}
     assert card.flavor_name is None
     assert card.flavor_text is None
@@ -480,11 +485,11 @@ def test_card_from_json_reversible(
 
     # Prices
     assert card.prices.eur is None
-    assert card.prices.eur_foil is None
+    assert card.prices.eur_foil == 29.04
     assert card.prices.tix is None
     assert card.prices.usd is None
     assert card.prices.usd_etched is None
-    assert card.prices.usd_foil == 5.23
+    assert card.prices.usd_foil == 38.88
 
     assert card.printed_name is None
     assert card.printed_text is None
@@ -497,14 +502,14 @@ def test_card_from_json_reversible(
     # PurchaseUris
     assert card.purchase_uris.cardhoarder.startswith("https://www.cardhoarder.com/")
     assert card.purchase_uris.cardmarket.startswith("https://www.cardmarket.com/")
-    assert card.purchase_uris.tcgplayer.startswith("https://www.tcgplayer.com/")
+    assert card.purchase_uris.tcgplayer.startswith("https://partner.tcgplayer.com/")
 
     assert card.rarity is Rarity.RARE
 
     # RelatedUris
     assert card.related_uris.edhrec.startswith("https://edhrec.com/")
-    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://infinite.tcgplayer.com/")
-    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://infinite.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://partner.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://partner.tcgplayer.com/")
 
     assert card.released_at == date(year=2022, month=4, day=22)
     assert card.reprint is True
@@ -601,12 +606,13 @@ def test_card_from_cardmodel_instant(api_client, cardmodel_ancestral_recall, leg
     assert card.image_status is ImageStatus.HIGHRES_SCAN
 
     # ImageUris
-    assert card.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert card.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert card.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert card.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert card.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert card.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert card.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert card.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert card.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert card.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert card.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert card.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert card.keywords == frozenset()
     assert card.lang is Language.ENGLISH
@@ -629,7 +635,7 @@ def test_card_from_cardmodel_instant(api_client, cardmodel_ancestral_recall, leg
     # Prices
     assert card.prices.eur is None
     assert card.prices.eur_foil is None
-    assert card.prices.tix == 1.9
+    assert card.prices.tix == 7.89
     assert card.prices.usd is None
     assert card.prices.usd_etched is None
     assert card.prices.usd_foil is None
@@ -645,15 +651,15 @@ def test_card_from_cardmodel_instant(api_client, cardmodel_ancestral_recall, leg
     # PurchaseUris
     assert card.purchase_uris.cardhoarder.startswith("https://www.cardhoarder.com/")
     assert card.purchase_uris.cardmarket.startswith("https://www.cardmarket.com/")
-    assert card.purchase_uris.tcgplayer.startswith("https://www.tcgplayer.com/")
+    assert card.purchase_uris.tcgplayer.startswith("https://partner.tcgplayer.com/")
 
     assert card.rarity is Rarity.BONUS
 
     # RelatedUris
     assert card.related_uris.edhrec.startswith("https://edhrec.com/")
     assert card.related_uris.gatherer.startswith("https://gatherer.wizards.com/")
-    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://infinite.tcgplayer.com/")
-    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://infinite.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://partner.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://partner.tcgplayer.com/")
 
     assert card.released_at == date(year=2014, month=6, day=16)
     assert card.reprint is True
@@ -750,12 +756,13 @@ def test_card_from_cardmodel_transform_planeswalker(
     assert front.illustration_id == "810f9359-c82f-4962-9f42-0d0a79ee4cae"
 
     # Image Uris
-    assert front.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert front.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert front.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert front.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert front.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert front.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert front.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert front.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert front.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert front.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert front.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert front.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert front.layout is None
     assert front.loyalty == "4"
@@ -781,12 +788,14 @@ def test_card_from_cardmodel_transform_planeswalker(
     assert back.illustration_id == "9d3b73cb-6d91-48f1-ab96-89971207556d"
 
     # ImageUris
-    assert back.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert back.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert back.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert back.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert back.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert back.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert back.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert back.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert back.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert back.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert back.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert back.image_uris.small.startswith("https://cards.scryfall.io/small/")
+
     assert back.layout is None
     assert back.loyalty == "4"
     assert back.mana_cost == ""
@@ -847,12 +856,13 @@ def test_card_from_cardmodel_reversible(
     assert front.illustration_id == "6d336a32-95a6-4a15-964c-358f11500f0a"
 
     # ImageUris
-    assert front.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert front.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert front.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert front.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert front.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert front.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert front.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert front.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert front.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert front.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert front.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert front.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert front.layout is Layout.NORMAL
     assert front.loyalty is None
@@ -878,12 +888,13 @@ def test_card_from_cardmodel_reversible(
     assert back.illustration_id == "c5e6cb8f-c7bd-4ba7-988f-1332bd6d595b"
 
     # ImageUris
-    assert back.image_uris.art_crop.startswith("https://cards.scryfall.io/art_crop/")
-    assert back.image_uris.border_crop.startswith("https://cards.scryfall.io/border_crop/")
-    assert back.image_uris.large.startswith("https://cards.scryfall.io/large/")
-    assert back.image_uris.normal.startswith("https://cards.scryfall.io/normal/")
+    assert back.image_uris.thumb.startswith("https://cards.scryfall.io/thumb/")
+    assert back.image_uris.grid.startswith("https://cards.scryfall.io/grid/")
+    assert back.image_uris.display.startswith("https://cards.scryfall.io/display/")
+    assert back.image_uris.art.startswith("https://cards.scryfall.io/art/")
+    assert back.image_uris.crop.startswith("https://cards.scryfall.io/crop/")
+    assert back.image_uris.jpeg.startswith("https://cards.scryfall.io/normal/")
     assert back.image_uris.png.startswith("https://cards.scryfall.io/png/")
-    assert back.image_uris.small.startswith("https://cards.scryfall.io/small/")
 
     assert back.layout is Layout.NORMAL
     assert back.loyalty is None
@@ -899,7 +910,7 @@ def test_card_from_cardmodel_reversible(
     assert back.type_line == "Legendary Creature — Homunculus"
     assert back.watermark is None
 
-    assert card.cardmarket_id is None
+    assert card.cardmarket_id == 657817
     assert card.cmc == 5.0
     assert card.collector_number == "379"
     assert card.color_identity == {Color.BLUE}
@@ -907,7 +918,7 @@ def test_card_from_cardmodel_reversible(
     assert card.colors is None
     assert card.content_warning is False
     assert card.digital is False
-    assert card.edhrec_rank == 8719
+    assert card.edhrec_rank == 11010
     assert card.finishes == {Finish.FOIL}
     assert card.flavor_name is None
     assert card.flavor_text is None
@@ -940,11 +951,11 @@ def test_card_from_cardmodel_reversible(
 
     # Prices
     assert card.prices.eur is None
-    assert card.prices.eur_foil is None
+    assert card.prices.eur_foil == 29.04
     assert card.prices.tix is None
     assert card.prices.usd is None
     assert card.prices.usd_etched is None
-    assert card.prices.usd_foil == 5.23
+    assert card.prices.usd_foil == 38.88
 
     assert card.printed_name is None
     assert card.printed_text is None
@@ -957,14 +968,14 @@ def test_card_from_cardmodel_reversible(
     # PurchaseUris
     assert card.purchase_uris.cardhoarder.startswith("https://www.cardhoarder.com/")
     assert card.purchase_uris.cardmarket.startswith("https://www.cardmarket.com/")
-    assert card.purchase_uris.tcgplayer.startswith("https://www.tcgplayer.com/")
+    assert card.purchase_uris.tcgplayer.startswith("https://partner.tcgplayer.com/")
 
     assert card.rarity is Rarity.RARE
 
     # RelatedUris
     assert card.related_uris.edhrec.startswith("https://edhrec.com/")
-    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://infinite.tcgplayer.com/")
-    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://infinite.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_articles.startswith("https://partner.tcgplayer.com/")
+    assert card.related_uris.tcgplayer_infinite_decks.startswith("https://partner.tcgplayer.com/")
 
     assert card.released_at == date(year=2022, month=4, day=22)
     assert card.reprint is True
@@ -1058,7 +1069,7 @@ def test_total_words(json_ancestral_recall):
 
 def test_total_words_transform(json_arlinn_the_packs_hope):
     card = Card.from_json(json_arlinn_the_packs_hope)
-    assert card.total_words() == 62
+    assert card.total_words() == 57
 
 
 def test_card_total_words_reversible(json_zndrsplt_eye_of_wisdom):

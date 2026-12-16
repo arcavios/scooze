@@ -280,7 +280,6 @@ class Card(HashableObject):
         variation: bool | None = None,
         variation_of: str | None = None,
         watermark: str | None = None,
-        # kwargs
         **kwargs,
     ):
         self.scooze_id = CardNormalizer.to_id(id_like=kwargs.get("id"))
